@@ -1,0 +1,1 @@
+export const SYNC_ACTION_TYPE = "@@BROADCAST_SYNC";

@@ -1,0 +1,242 @@
+/* ─── Scroll wrapper ─────────────────────────────────── */
+.page-wrap {
+    padding: 40px 44px;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d4ddc4 transparent;
+}
+
+/* ─── En-têtes ───────────────────────────────────────── */
+.page-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111a04;
+    letter-spacing: -0.5px;
+}
+
+.page-sub {
+    margin-top: 3px;
+    color: #9aaa80;
+    font-size: 0.8rem;
+    margin-bottom: 32px;
+}
+
+.section-title {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: #b8c4a0;
+    margin: 32px 0 12px;
+}
+
+/* ─── Cartes ─────────────────────────────────────────── */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #eaeee0;
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 20px rgba(144,181,9,0.08);
+    transform: translateY(-1px);
+}
+
+.card .label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #b8c4a0;
+    margin-bottom: 10px;
+}
+
+.card .value {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #111a04;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.card .value span { color: #90B509; }
+
+/* ─── Graphique ──────────────────────────────────────── */
+.chart-placeholder {
+    background: #fff;
+    border: 1px solid #eaeee0;
+    border-radius: 12px;
+    padding: 24px 28px;
+}
+
+.chart-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #b8c4a0;
+    margin-bottom: 20px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    color: #b8c4a0;
+}
+
+.bar-row .day { width: 28px; font-weight: 600; color: #8a9a70; }
+
+.bar {
+    height: 5px;
+    background: #90B509;
+    border-radius: 3px;
+    opacity: 0.65;
+}
+
+/* ─── Tableau ────────────────────────────────────────── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #eaeee0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    padding: 10px 18px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #b8c4a0;
+    text-align: left;
+    border-bottom: 1px solid #eaeee0;
+    background: #fafbf7;
+}
+
+td {
+    padding: 13px 18px;
+    font-size: 0.82rem;
+    color: #4a5a30;
+    border-bottom: 1px solid #f4f6ee;
+}
+
+tr:last-child td { border-bottom: none; }
+
+tr:hover td {
+    background: #fafbf7;
+    color: #111a04;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.badge.actif   { background: rgba(144,181,9,0.1); color: #5a7a05; border: 1px solid rgba(144,181,9,0.2); }
+.badge.inactif { background: rgba(220,53,69,0.07); color: #b02030; border: 1px solid rgba(220,53,69,0.15); }
+
+/* ─── Formulaire ─────────────────────────────────────── */
+.form-card {
+    background: #fff;
+    border: 1px solid #eaeee0;
+    border-radius: 12px;
+    padding: 28px 32px;
+    max-width: 460px;
+}
+
+.form-group { margin-bottom: 18px; }
+
+label {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #b8c4a0;
+    margin-bottom: 7px;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 9px 12px;
+    background: #fafbf7;
+    border: 1px solid #e2e8d4;
+    border-radius: 7px;
+    font-size: 0.83rem;
+    font-family: 'Inter', sans-serif;
+    color: #111a04;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    border-color: #90B509;
+    box-shadow: 0 0 0 3px rgba(144,181,9,0.1);
+    background: #fff;
+}
+
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #f2f4ec;
+}
+
+.toggle-row:last-of-type { border-bottom: none; }
+
+.toggle-row span {
+    font-size: 0.82rem;
+    color: #4a5a30;
+    font-weight: 500;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #90B509;
+    cursor: pointer;
+}
+
+.btn {
+    margin-top: 24px;
+    background: #90B509;
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+    transition: opacity 0.15s, transform 0.15s;
+    box-shadow: 0 2px 8px rgba(144,181,9,0.25);
+}
+
+.btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}

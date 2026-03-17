@@ -1,0 +1,54 @@
+/* ─── Overlay ─────────────────────────────────────────── */
+#overlay {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 26, 4, 0.06) 0%,
+    rgba(10, 18, 2, 0.22) 100%
+  );
+  backdrop-filter: blur(4px) saturate(1.2);
+  -webkit-backdrop-filter: blur(4px) saturate(1.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+#overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── Modal wrapper ───────────────────────────────────── */
+#modal-wrapper {
+  position: relative;
+  width: 760px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 96px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(144, 181, 9, 0.06),
+    0 8px 16px rgba(15, 26, 4, 0.06),
+    0 32px 64px rgba(15, 26, 4, 0.12);
+  overflow: hidden;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#overlay.open #modal-wrapper {
+  transform: translateY(0) scale(1);
+}
+
+/* ─── Iframe inside modal ─────────────────────────────── */
+#modal-iframe {
+  display: block;
+  width: 100%;
+  height: 500px;
+  border: none;
+}
