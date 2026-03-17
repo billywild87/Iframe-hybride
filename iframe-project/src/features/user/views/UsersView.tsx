@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { useAppSelector, useAppDispatch } from "../../../app/hooks";
 import { TrashIcon } from "../../../components/icons/TrashIcon";
-import { removeUser } from "../userSlice";
-import { selectFilteredUsers } from "../userSelectors";
+import { removeUser, setFilters } from "../userSlice";
+import { selectFilteredUsers, selectActiveFilters } from "../userSelectors";
 import { PHP_ORIGIN, reactUrl } from "../../../app/phpBridge";
 
 const roleColors: Record<string, string> = {
@@ -12,11 +11,15 @@ const roleColors: Record<string, string> = {
 };
 
 export default function UsersView() {
-  const [searchTerm, setSearchTerm] = useState("");
   const dispatch = useAppDispatch();
-  const users = useAppSelector((state) =>
-    selectFilteredUsers(state, searchTerm),
-  );
+  const filters = useAppSelector(selectActiveFilters);
+  const users = useAppSelector(selectFilteredUsers);
+
+  const activeFilterCount = filters.roles.length + filters.statuses.length;
+
+  function setSearch(search: string) {
+    dispatch(setFilters({ ...filters, search }));
+  }
 
   const onShowUserModal = () => {
     window.parent.postMessage(
@@ -72,6 +75,11 @@ export default function UsersView() {
               <line x1="11" y1="18" x2="13" y2="18" />
             </svg>
             Filtres
+            {activeFilterCount > 0 && (
+              <span className="bg-[#90B509] text-white text-[0.6rem] font-bold rounded-full w-4 h-4 flex items-center justify-center leading-none">
+                {activeFilterCount}
+              </span>
+            )}
           </button>
 
           <button
@@ -100,7 +108,8 @@ export default function UsersView() {
             {users.length} membres
           </p>
           <input
-            onChange={(e) => setSearchTerm(e.target.value)}
+            value={filters.search}
+            onChange={(e) => setSearch(e.target.value)}
             type="text"
             placeholder="Rechercher..."
             className="text-sm border border-[#e8ece0] rounded-lg px-3 py-1.5 text-[#0f1a04] placeholder-[#b4bea4] outline-none focus:border-[#90B509] transition-colors w-48"

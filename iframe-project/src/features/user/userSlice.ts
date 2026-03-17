@@ -5,7 +5,12 @@ import type { RootState } from "../../app/store";
 
 const usersAdapter = createEntityAdapter<User>();
 
-const initialState = usersAdapter.getInitialState({ currentUserId: 1 }, users);
+type Filters = { roles: string[]; statuses: string[]; search: string };
+
+const initialState = usersAdapter.getInitialState(
+  { currentUserId: 1, filters: { roles: [], statuses: [], search: "" } as Filters },
+  users,
+);
 
 const userSlice = createSlice({
   name: "user",
@@ -13,6 +18,10 @@ const userSlice = createSlice({
   reducers: (create) => ({
     removeUser: usersAdapter.removeOne,
     updateUser: usersAdapter.updateOne,
+
+    setFilters: create.reducer<Filters>((state, action) => {
+      state.filters = action.payload;
+    }),
 
     addUser: create.preparedReducer(
       (user: UserForm) => {
@@ -45,7 +54,7 @@ const userSlice = createSlice({
 
 export default userSlice.reducer;
 
-export const { removeUser, addUser, updateUser } = userSlice.actions;
+export const { removeUser, addUser, updateUser, setFilters } = userSlice.actions;
 
 export const {
   selectAll: selectUsers,

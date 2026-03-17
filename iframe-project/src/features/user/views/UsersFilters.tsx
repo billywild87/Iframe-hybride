@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { useAppSelector } from "../../../app/hooks";
-import { selectUserRoles } from "../userSelectors";
+import { useAppSelector, useAppDispatch } from "../../../app/hooks";
+import { selectUserRoles, selectActiveFilters } from "../userSelectors";
+import { setFilters } from "../userSlice";
 import { PHP_ORIGIN } from "../../../app/phpBridge";
 
 function closeDrawer() {
@@ -10,7 +11,10 @@ function closeDrawer() {
 const statuses = ["Actif", "Inactif"];
 
 export default function UserFilters() {
+  const dispatch = useAppDispatch();
   const roles = useAppSelector(selectUserRoles);
+  const activeFilters = useAppSelector(selectActiveFilters);
+
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => {
@@ -18,8 +22,17 @@ export default function UserFilters() {
     };
   }, []);
 
-  const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
-  const [selectedStatuses, setSelectedStatuses] = useState<string[]>([]);
+  const [selectedRoles, setSelectedRoles] = useState<string[]>(activeFilters.roles);
+  const [selectedStatuses, setSelectedStatuses] = useState<string[]>(
+    activeFilters.statuses.map((s) => s.charAt(0).toUpperCase() + s.slice(1)),
+  );
+
+  useEffect(() => {
+    setSelectedRoles(activeFilters.roles);
+    setSelectedStatuses(
+      activeFilters.statuses.map((s) => s.charAt(0).toUpperCase() + s.slice(1)),
+    );
+  }, [activeFilters]);
 
   function toggleRole(role: string) {
     setSelectedRoles((r) =>
@@ -36,16 +49,18 @@ export default function UserFilters() {
   function handleReset() {
     setSelectedRoles([]);
     setSelectedStatuses([]);
+    dispatch(setFilters({ roles: [], statuses: [], search: activeFilters.search }));
   }
 
   function handleApply() {
-    window.parent.postMessage(
-      {
-        type: "HIDE_DRAWER",
-        filters: { roles: selectedRoles, statuses: selectedStatuses },
-      },
-      PHP_ORIGIN,
+    dispatch(
+      setFilters({
+        roles: selectedRoles,
+        statuses: selectedStatuses.map((s) => s.toLowerCase()),
+        search: activeFilters.search,
+      }),
     );
+    closeDrawer();
   }
 
   return (
